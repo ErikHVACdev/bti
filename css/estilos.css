@@ -1,3 +1,5 @@
+@font-face { font-family: Inter; font-weight: 300 500; font-display: swap; src: local('Inter Regular'), url('../fonts/Inter-Regular.otf') format('opentype'); }
+@font-face { font-family: Inter; font-weight: 600 800; font-display: swap; src: local('Inter SemiBold'), url('../fonts/Inter-SemiBold.otf') format('opentype'); }
 /* Web piloto de BTI Software: estilo Apple (blanco, gris claro, un bloque oscuro), las dos ramas y acceso a informes, demos y vídeos.
    Sin librerías salvo qrcodejs para los QR. Todos los efectos respetan prefers-reduced-motion. */
 :root {
@@ -636,3 +638,61 @@ footer a.mail { color: #4DA3FF; text-decoration: none; transition: color .2s; } 
 @keyframes flow { to { stroke-dashoffset: -20 } }
 
 @media (prefers-reduced-motion: reduce) { .anim, .quiz-s .q { animation: none !important; } }
+
+/* Barra común y navegación con teclado */
+html { scroll-padding-top: 76px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.nav a:focus-visible, footer a:focus-visible, .dark a:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.rv:focus-within, .rv:focus-visible { opacity: 1; transform: none; transition: none; }
+.hero h1 { text-wrap: balance; }
+@media (min-width: 601px) {
+  .scroll-hint { left: auto; right: 6%; transform: none; }
+}
+.branch::before, .nm::before { display: none; }
+.nm { background: var(--night2); }
+@media (max-width: 700px) {
+  .nav .wrap { gap: 8px; padding-inline: 12px; }
+  .nav .links { gap: 0; font-size: 14px; }
+  .nav .links a { padding: 10px 8px; }
+  .nav .links a::after { left: 8px; right: 8px; }
+  .nav .lang { margin-left: 0; padding: 6px 8px; }
+  .nav .bti { font-size: 18px; }
+}
+@media (max-width: 480px) {
+  .nav .bti .sw { display: none; }
+  .nav .links { flex: 1; justify-content: space-evenly; }
+  .nav .links a { padding-inline: 5px; }
+  .nav .links a::after { left: 5px; right: 5px; }
+  .nav .wrap { gap: 4px; padding-inline: 10px; }
+  .hero .branches { gap: 8px; }
+  .hero .pill { font-size: 14px; padding: 12px 14px; }
+  .hero .tag, footer .tag { letter-spacing: .16em; }
+  .fan { height: 110vw; }
+}
+@media (max-width: 365px) {
+  .nav .links { font-size: 13px; }
+  .nav .links a { padding-inline: 3px; }
+  .nav .wrap { padding-inline: 6px; gap: 2px; }
+  .nav .lang { padding-inline: 6px; }
+  .hero .pill { padding-inline: 10px; }
+}
+@media (max-width: 799px), (max-height: 680px) {
+  .name { height: auto; }
+  .name .stick { position: static; height: auto; padding: 80px 0; }
+  .acro > div { --p: 1 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mani, .mani .stick { height: auto; }
+  .mani .stick { position: static; padding: 96px 0; }
+  .pill:hover, .tile:hover, .magnify:hover .capture { transform: none !important; }
+}
+@media (max-width: 760px) {
+  .v-doc .stamp { transform: scale(.8) rotate(-8deg); }
+  .fan { margin-top: 52px; }
+}
+.film.still { height: auto; }
+.film.still .stick { height: auto; position: relative; }
+.film.still .screen { position: static; aspect-ratio: 16/9; background: var(--night) url('../img/tk3d-casa.jpg') center / contain no-repeat; }
+.film.still :is(.load, .film-hint, .film-bar, .caps) { display: none; }

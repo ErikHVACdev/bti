@@ -26,12 +26,15 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   const n = e.target.querySelector('[data-count]');
   if (n) countUp(n);
 }), { threshold: .12 });
-document.querySelectorAll('.rv, .fl, .obs').forEach(el => io.observe(el));
+document.querySelectorAll('.rv, .fl, .obs').forEach(el => {
+  if (calm) el.classList.add('in');
+  io.observe(el);
+});
 
 /* Abanico de móviles de la portada: se abre al bajar y sigue un poco al ratón (en el móvil, solo con el desplazamiento) */
 const fan = [...document.querySelectorAll('#fan .phone')];
 let mx = 0, my = 0;
-addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } }, { passive: true });
+addEventListener('pointermove', e => { if (!calm && e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } }, { passive: true });
 function paintFan() {
   if (!fan.length) return;
   const narrow = innerWidth < 600;
@@ -69,7 +72,7 @@ function paintNav() {
 }
 /* Manifiesto de la filosofía: las palabras se encienden según lo bajado */
 const mani = $('mani'), mt = $('mani-text');
-const KEYS = EU ? ['ulertzeko,', 'zergatia', 'poltsikoan', 'pertsona'] : ['entender,', 'porqué.', 'bolsillo.', 'persona.'];
+const KEYS = EU ? ['ulertzeko,', 'zergatik', 'poltsikoan', 'pertsona'] : ['entender,', 'qué.', 'bolsillo.', 'persona.'];
 const mws = mt ? (mt.innerHTML = mt.textContent.trim().split(/\s+/).map(w => `<span class="w${KEYS.includes(w) ? ' key' : ''}">${w}</span>`).join(' '), [...mt.children]) : [];
 function paintMani() {
   if (!mani) return;
@@ -82,14 +85,26 @@ const film = $('film');
 const fcaps = film ? [...film.querySelectorAll('.fc')] : [];
 const FILM_DUR = 20.6, FILM_T0 = 1.3;   // el tráiler empieza en negro: se arranca con el salón ya a la vista
 let fw = null, fcur = 1.3, flast = -1;
-if (film) new IntersectionObserver((es, o) => {
+if (film && (calm || location.protocol === 'file:')) film.classList.add('still');
+if (film && !film.classList.contains('still')) new IntersectionObserver((es, o) => {
   if (!es[0].isIntersecting) return; o.disconnect();
   const fr = $('film-frame'), ss = innerWidth < 700 ? 0.6 : Math.min(1.25, devicePixelRatio || 1);
-  fr.onload = () => { const cw = fr.contentWindow; Promise.resolve(cw.READY).then(() => { cw.render(FILM_T0); fw = cw; film.classList.add('ready'); }); };
+  fr.onload = async () => {
+    try {
+      const cw = fr.contentWindow;
+      await cw.READY;
+      cw.render(FILM_T0);
+      fw = cw;
+      film.classList.add('ready');
+    } catch {
+      // Un archivo local o la falta de WebGL pueden impedir el acceso a la escena.
+      film.classList.add('still');
+    }
+  };
   fr.src = `${ROOT}3d/escena.html?t=0&ss=${ss}&web`;
 }, { rootMargin: '150% 0px' }).observe(film);
 function paintFilm() {
-  if (!film) return;
+  if (!film || film.classList.contains('still')) return;
   const r = film.getBoundingClientRect();
   const p = clamp(-r.top / (r.height - innerHeight)), tgt = FILM_T0 + p * (FILM_DUR - FILM_T0);
   fcur = calm ? tgt : fcur + (tgt - fcur) * .14;
@@ -158,108 +173,6 @@ document.querySelectorAll('.branch, .pr').forEach(b => b.addEventListener('point
   const r = b.getBoundingClientRect(); b.style.setProperty('--mx', `${e.clientX - r.left}px`); b.style.setProperty('--my', `${e.clientY - r.top}px`);
 }));
 
-/* Demo en vivo: se carga solo al pulsar, para no gastar datos */
-const liveBtn = $('live-btn');
-if (liveBtn) liveBtn.addEventListener('click', () => {
-  const f = document.createElement('iframe');
-  f.src = 'https://erikhvacdev.github.io/repelega-demo/'; f.title = T('Demo de la app de Fluidos', 'Fluidoak aplikazioaren demoa'); f.allow = 'autoplay';
-  liveBtn.replaceWith(f);
-});
-
-/* ---------- Lección de Eki: el cierre hidráulico (datos ya comprobados en la demo, CTE DB HS 5) ---------- */
-if ($('board')) {
-  const G = { block: 'M428 330 V196 H205', leak: 'M428 330 V196 H195 V215 Q195 252 163 252 Q131 252 131 215 V60', none: '' };
-  const SCENES = EU ? [
-    { say: '<b>Kaixo! Eki naiz.</b> Hau konketa bat da, bere sifoia eta eraikinaren zorrotena. Zergatik ez du estolda-usainik?', water: false, gas: 'none' },
-    { say: 'Konketa erabiltzen duzun bakoitzean, ur pixka bat geratzen da sifoiaren kurban. Hori da <b>itxitura hidraulikoa</b>.', water: true, gas: 'none' },
-    { say: 'Sareko gasak zorrotenetik gora igotzen dira… eta urak <b>bidea ixten die</b>. Horregatik ez du usainik.', water: true, gas: 'block', stop: true },
-    { say: 'Baina hodia urez beteta jaisten bada, atzean geratzen dena eramaten du eta itxitura hustu egiten da. Hori da <b>sifonatzea</b>. Urik gabe, usaina dago!', water: false, gas: 'leak', smell: true },
-    { say: 'Irtenbidea: sifoiaren ondoren airea sartzen uztea. Hori da <b>aireztapen tertziarioa</b>. Itxiturak bere ura gordetzen du.', water: true, gas: 'block', stop: true, vent: true },
-    { say: 'Azken galdera. Konketak eta harraskak, zorrotenetik <b>gehienez</b> zer distantziara egon daitezke?', water: true, gas: 'block', vent: true, quiz: true },
-  ] : [
-    { say: '<b>¡Kaixo! Soy Eki.</b> Esto es un lavabo, su sifón y la bajante del edificio. ¿Por qué no huele a alcantarilla?', water: false, gas: 'none' },
-    { say: 'Cada vez que usas el lavabo, un poco de agua se queda en la curva del sifón. Es el <b>cierre hidráulico</b>.', water: true, gas: 'none' },
-    { say: 'Los gases de la red suben por la bajante… y el agua les <b>cierra el paso</b>. Por eso no huele.', water: true, gas: 'block', stop: true },
-    { say: 'Pero si el tubo baja lleno de agua, tira de la que queda detrás y vacía el cierre. Es el <b>sifonado</b>. Sin agua, ¡huele!', water: false, gas: 'leak', smell: true },
-    { say: 'La solución: dejar entrar aire justo después del sifón. Es la <b>ventilación terciaria</b>. El cierre conserva su agua.', water: true, gas: 'block', stop: true, vent: true },
-    { say: 'Última pregunta. Lavabos y fregaderos, ¿a cuánta distancia de la bajante pueden ir <b>como mucho</b>?', water: true, gas: 'block', vent: true, quiz: true },
-  ];
-  const QUIZ = [['2,00 m', false], ['4,00 m', true], ['6,00 m', false]];
-  let sc = 0, typing = 0;
-  const ld = $('ldots'); ld.innerHTML = SCENES.map(() => '<i></i>').join('');
-  const gases = kind => {
-    const g = $('gases'); g.innerHTML = '';
-    if (!G[kind]) return;
-    for (let k = 0; k < 5; k++) {
-      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      c.setAttribute('r', 6 + (k % 2) * 2); c.setAttribute('fill', '#A3B07A'); c.setAttribute('opacity', '.75');
-      const a = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
-      a.setAttribute('dur', kind === 'leak' ? '3.6s' : '3s'); a.setAttribute('repeatCount', 'indefinite'); a.setAttribute('path', G[kind]);
-      a.setAttribute('begin', `${-k * .6}s`);
-      c.appendChild(a); g.appendChild(c);
-    }
-  };
-  const type = html => {
-    const box = $('say'), id = ++typing;
-    if (calm) { box.innerHTML = html; return; }
-    // Escribe letra a letra respetando las etiquetas <b>
-    const parts = html.split(/(<[^>]+>)/); let out = '', pi = 0, ci = 0;
-    const step = () => {
-      if (id !== typing) return;
-      if (pi >= parts.length) { box.innerHTML = out; return; }
-      const part = parts[pi];
-      if (part.startsWith('<')) { out += part; pi++; ci = 0; }
-      else if (ci < part.length) out += part[ci++];
-      else { pi++; ci = 0; }
-      box.innerHTML = out + '<span class="caret"></span>';
-      setTimeout(step, part.startsWith('<') ? 0 : 18);
-    };
-    step();
-  };
-  const confetti = () => {
-    if (calm) return;
-    const box = $('confetti'), cols = ['#0071E3', '#5E5CE6', '#2F8BDB', '#1E9E5A', '#2C7FA0'];
-    for (let k = 0; k < 40; k++) {
-      const i = document.createElement('i');
-      i.style.background = cols[k % cols.length];
-      i.style.setProperty('--x', `${(Math.random() - .5) * 520}px`); i.style.setProperty('--y', `${(Math.random() - .3) * 360}px`); i.style.setProperty('--r', `${Math.random() * 720}deg`);
-      box.appendChild(i); setTimeout(() => i.remove(), 1300);
-    }
-  };
-  const answer = b => {
-    if (QUIZ[+b.dataset.k][1]) {
-      b.classList.add('ok'); $('quiz').querySelectorAll('.opt').forEach(o => o.disabled = true);
-      type(T('<b>¡Eso es! 4,00 m.</b> Más lejos, el sifonado se nota más y el cierre se vacía. Así es cada lección de la app.', '<b>Hori da! 4,00 m.</b> Urrunago, sifonatzea nabarmenago da eta itxitura hustu egiten da. Horrelakoa da aplikazioko ikasgai bakoitza.'));
-      confetti();
-    } else {
-      b.classList.add('ko'); b.disabled = true;
-      type(b.textContent.startsWith('2') ? T('Casi: 2,00 m es lo que puede estar el <b>bote sifónico</b>. Para lavabos y fregaderos hay algo más de margen.', 'Ia: 2,00 m da <b>sifoi-potoaren</b> distantzia. Konketa eta harraskentzat tarte handiagoa dago.') : T('Demasiado lejos: el sifonado vaciaría el cierre. Prueba con menos.', 'Urrunegi: sifonatzeak itxitura hustuko luke. Saiatu gutxiagorekin.'));
-    }
-  };
-  const show = i => {
-    sc = i; const s = SCENES[i];
-    $('water').classList.toggle('full', !!s.water);
-    $('vent').classList.toggle('on', !!s.vent);
-    $('stop').classList.toggle('on', !!s.stop);
-    $('smell').classList.toggle('on', !!s.smell);
-    gases(s.gas);
-    type(s.say);
-    const e = $('eki-img'); e.classList.remove('talk'); void e.offsetWidth; e.classList.add('talk');
-    [...ld.children].forEach((d, k) => d.classList.toggle('on', k === i));
-    $('prev').disabled = i === 0;
-    $('next').textContent = i === SCENES.length - 1 ? T('Empezar otra vez', 'Berriro hasi') : T('Siguiente', 'Hurrengoa');
-    const q = $('quiz'); q.hidden = !s.quiz;
-    if (s.quiz) {
-      q.innerHTML = QUIZ.map(([t], k) => `<button class="btn opt" data-k="${k}">${t}</button>`).join('');
-      q.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(b));
-    }
-  };
-  $('next').onclick = () => show(sc === SCENES.length - 1 ? 0 : sc + 1);
-  $('prev').onclick = () => sc > 0 && show(sc - 1);
-  // La lección arranca cuando se ve, para que la frase de Eki no se escriba sin que nadie mire
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { show(0); o.disconnect(); } }, { threshold: .35 }).observe($('board'));
-}
-
 /* QR (solo en la página de informes, que carga qrcodejs) */
 if (window.QRCode) document.querySelectorAll('[data-qr]').forEach(el => {
   try { new QRCode(el, { text: el.dataset.qr, width: 260, height: 260, colorDark: '#1D1D1F', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.M }); }
@@ -280,5 +193,9 @@ up.type = 'button'; up.className = 'to-top'; up.setAttribute('aria-label', T('Vo
 up.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>';
 document.body.appendChild(up);
 up.addEventListener('click', () => scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }));
-const paintUp = () => up.classList.toggle('on', scrollY > innerHeight && innerHeight + scrollY >= document.documentElement.scrollHeight - innerHeight * .6);
+function paintUp() {
+  const visible = scrollY > innerHeight && innerHeight + scrollY >= document.documentElement.scrollHeight - innerHeight * .6;
+  up.classList.toggle('on', visible);
+  up.inert = !visible;
+}
 addEventListener('scroll', paintUp, { passive: true }); addEventListener('resize', paintUp); paintUp();

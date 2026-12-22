@@ -1,297 +1,242 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="eu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BTI Education</title>
-<meta name="description" content="BTI Education: ikasketa-aplikazio bat irakasgai bakoitzeko. Pilotua CIFP Repélega LHIIn.">
+<title>BTI Education · BTI Software</title>
+<meta name="description" content="Klimatizazioko teknikarientzako TermikAI tutorialak. Jarraitu bisita, egiaztatu oharrak eta berrikusi marjina.">
 <link rel="icon" href="../img/bti-icono.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../css/estilos.css">
 <link rel="alternate" hreflang="es" href="../education.html">
+<link rel="stylesheet" href="../css/guias-planes.css">
 </head>
 <body>
 
-<nav class="nav" id="nav">
+<nav class="nav" id="nav" aria-label="Nagusia">
   <div class="wrap">
     <a href="index.html" class="bti" aria-label="BTI Software"><b>BTI</b><i class="sw">Software</i></a>
-    <div class="links"><a href="education.html" class="here">Education</a><a href="pro.html">Pro</a><a href="filosofia.html">Filosofia</a></div><a class="lang" href="../education.html" hreflang="es" lang="es" title="En castellano">ES</a>
+    <div class="links"><a href="education.html" class="here" aria-current="page">Education</a><a href="pro.html">Pro</a><a href="planes.html">Planak</a><a href="filosofia.html">Filosofia</a></div><a class="lang" href="../education.html" hreflang="es" lang="es" title="En castellano">ES</a>
   </div>
   <div class="progress" id="progress"></div>
 </nav>
 
 
-<main>
-<!-- 3 · BTI Education -->
-<section class="pad top" id="education">
-  <div class="wrap center">
-    <p class="eyebrow rv"><span class="bti" style="font-size:18px;color:var(--ink)"><b>BTI</b><i class="edu">Education</i></span></p>
-    <h2 class="h2 rv d1">Aplikazio bat irakasgai bakoitzeko. <span class="grad-edu">Guztiak berdinak barrutik.</span></h2>
-    <p class="sub rv d2">Irakasgaia, ebaluazioa, gaia eta ikasgaiak. Oinarri beretik ateratzen da irakasgai berri bakoitza, eta ikasleek beti dakite non dauden.</p>
-  </div>
-</section>
-
-<section class="story" id="story">
-  <div class="stick">
-    <div class="wrap grid">
-      <div>
-        <div class="steps">
-          <div class="st on"><span class="k">IKASI</span><h3>Ekik azaltzen du <span class="grad-edu">urratsez urrats.</span></h3><ul><li>Mugitzen diren marrazkiak</li><li>Ekiren ahotsa</li><li>Apunteak eta araudia, argi</li></ul></div>
-          <div class="st"><span class="k">LANDU</span><h3>Akats bakoitza, <span class="grad-edu">azalduta.</span></h3><ul><li>Testak ikasgai bakoitzeko</li><li>Kalkulu gidatua, pistekin</li><li>Simulakroa, notarekin</li></ul></div>
-          <div class="st"><span class="k">JOLASTU</span><h3>Errepasatzeak ere <span class="grad-edu">harrapatzen du.</span></h3><ul><li>Gaiaren minijokoak</li><li>Matxuren tailerra</li><li>Errekorrak eta bolada</li></ul></div>
-        </div>
-        <div class="dots" id="story-dots"><i class="on"></i><i></i><i></i></div>
-      </div>
-      <div class="stage">
-        <div class="phone" id="story-phone">
-          <img class="on" src="../img/teoria.jpg" alt="Teoria">
-          <img src="../img/test.jpg" alt="Testa">
-          <img src="../img/juego.jpg" alt="Minijokoa">
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 4 · Ikasgai interaktiboa Ekirekin -->
-<section class="pad grey" id="eki">
+<main class="education grey">
   <div class="wrap">
-    <div class="center">
-      <p class="eyebrow rv">Probatu hemen</p>
-      <h2 class="h2 rv d1">Ekiren ikasgai bat, <span class="grad-edu">minutu batean.</span></h2>
-      <p class="sub rv d2">Zergatik ez du usainik hustubide batek? Sakatu Hurrengoa eta Ekik erakutsiko dizu.</p>
-    </div>
-    <div class="lesson rv">
-      <div class="board" id="board">
-        <svg viewBox="0 0 520 340" role="img" aria-label="Konketa, sifoia eta zorrotena">
-          <!-- Konketa -->
-          <path class="basin" d="M52 46 H210 Q206 96 131 100 Q56 96 52 46 Z"/>
-          <path d="M44 46 H218" stroke="#C9CED6" stroke-width="6" stroke-linecap="round"/>
-          <text x="2" y="84" class="label">Konketa</text>
-          <!-- Hodia: hustubidea, U sifoia eta adarra zorrotenera arte -->
-          <path class="pipe-o" d="M131 100 V215 Q131 252 163 252 Q195 252 195 215 V196 H410"/>
-          <path class="pipe-i" d="M131 100 V215 Q131 252 163 252 Q195 252 195 215 V196 H410"/>
-          <!-- Itxiturako ura -->
-          <path class="water" id="water" pathLength="1" d="M131 205 V215 Q131 252 163 252 Q195 252 195 215 V205"/>
-          <text x="40" y="262" class="label">Sifoia</text>
-          <!-- Zorrotena (izena hodiaren ezkerrean, luzeagoa delako) -->
-          <rect x="408" y="14" width="40" height="320" rx="6" fill="#fff" stroke="#C9CED6" stroke-width="4"/>
-          <text x="400" y="30" class="label" text-anchor="end">Zorrotena</text>
-          <!-- Aireztapen tertziarioa -->
-          <g class="vent" id="vent">
-            <path d="M260 196 V70 H408" fill="none" stroke="#C9CED6" stroke-width="20" stroke-linejoin="round"/>
-            <path d="M260 196 V70 H408" fill="none" stroke="#fff" stroke-width="13" stroke-linejoin="round"/>
-            <text x="272" y="60" class="label">Aireztapena</text>
-            <g class="air"><circle r="4" fill="#9ED0F5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M400 70 H260 V190"/></circle>
-            <circle r="4" fill="#9ED0F5"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M400 70 H260 V190"/></circle></g>
-          </g>
-          <!-- Sareko gasak -->
-          <g id="gases"></g>
-          <g class="stop" id="stop"><circle cx="210" cy="172" r="13" fill="#1E9E5A"/><path d="M204 172 l4 4 l8 -9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-          <g class="smell" id="smell">
-            <path d="M110 34 q-8 -8 0 -16 t0 -16 M131 34 q-8 -8 0 -16 t0 -16 M152 34 q-8 -8 0 -16 t0 -16" fill="none" stroke="#8C9A6B" stroke-width="3" stroke-linecap="round"/>
-          </g>
-        </svg>
-        <div class="confetti" id="confetti"></div>
-      </div>
-      <div class="coach">
-        <div class="eki-row">
-          <img class="eki" id="eki-img" src="../img/robot.svg" alt="Eki, maskota">
-          <div class="say" id="say" aria-live="polite"></div>
-        </div>
-        <div class="quiz" id="quiz" hidden></div>
-        <div class="ctrl">
-          <button class="btn sec" id="prev">Atzera</button>
-          <button class="btn" id="next">Hurrengoa</button>
-          <div class="ldots" id="ldots"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 5 · Zenbakiak eta demoa zuzenean -->
-<section class="pad">
-  <div class="wrap">
-    <div class="center">
-      <p class="eyebrow rv">Dagoeneko dabilena</p>
-      <h2 class="h2 rv d1">Gai erakusgarri bat, <span class="grad-edu">klaserako prest.</span></h2>
-      <p class="sub rv d2">Saneamendua, Fluidoak irakasgaikoa, CTE DB HS 5aren arabera.</p>
-    </div>
-    <div class="nums">
-      <div class="num grey rv"><span class="n" data-count="16">0</span><b>Fitxak</b><small>Animatuak eta ahotsarekin</small></div>
-      <div class="num grey rv d1"><span class="n" data-count="38">0</span><b>Galderak</b><small>Akats bakoitza, azalduta</small></div>
-      <div class="num grey rv d2"><span class="n" data-count="5">0</span><b>Ikasgaiak</b><small>Testarekin eta simulakroarekin</small></div>
-      <div class="num grey rv d3"><span class="n" data-count="2">0</span><b>Hizkuntzak</b><small>Gaztelania eta euskara</small></div>
-    </div>
-    <div class="live">
-      <div>
-        <h3 class="h2 rv" style="font-size:clamp(28px,4vw,40px)">Benetako aplikazioa, <span class="grad-edu">hementxe bertan.</span></h3>
-        <ul class="checks rv d1">
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ikasgai interaktiboak, ikasleek ikusten dituzten bezala</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Konexiorik gabe dabil, zerbitzaririk eta konturik gabe</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Matxuren tailerra, minijokoak eta kalkulua pistekin</li>
-        </ul>
-        <div class="branches rv d2" style="justify-content:flex-start">
-          <a class="pill solid" href="https://erikhvacdev.github.io/repelega-demo/" target="_blank" rel="noopener">Ireki pantaila osoan</a>
-        </div>
-      </div>
-      <div class="phone rv" id="live-phone">
-        <button class="cover-btn" id="live-btn" aria-label="Piztu demoa orrian bertan">
-          <img src="../img/inicio.png" alt="">
-          <span><i><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><path d="M8 5.5v13l10.5-6.5z"/></svg></i>Piztu demoa</span>
-        </button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 6 · Nola egiten den eta faseak -->
-<section class="pad grey">
-  <div class="wrap">
-    <div class="center">
-      <p class="eyebrow rv">Nola egiten da</p>
-      <h2 class="h2 rv d1">IAk ekoizten du. <span class="grad-edu">Irakasleek balioztatzen dute.</span></h2>
-    </div>
-    <div class="flow">
-      <div class="fl rv"><span class="ln"></span><small>1. URRATSA</small><h3>Gaiak</h3><p>Sailak ematen ditu.</p></div>
-      <div class="fl rv d1"><span class="ln"></span><small>2. URRATSA</small><h3>IArekin ekoiztea</h3><p>Testuak, marrazkiak eta kodea.</p></div>
-      <div class="fl rv d2"><span class="ln"></span><small>3. URRATSA</small><h3>Egiaztapena</h3><p>Araudiarekin alderatuta eta probekin.</p></div>
-      <div class="fl rv d3"><span class="ln"></span><small>4. URRATSA</small><h3>Oniritzia</h3><p>Irakasleena, ireki aurretik.</p></div>
-    </div>
-    <div class="center" style="margin-top:90px">
-      <p class="eyebrow rv">Beharko ditugun baliabideak</p>
-      <h2 class="h2 rv d1">Gutxi hasteko. <span class="grad-edu">Gehiago, funtzionatzen badu.</span></h2>
-    </div>
-    <div class="road">
-      <div class="stn obs">
-        <span class="k">1</span><h3>Pilotua</h3><p class="when">Ikasturte honetan</p>
-        <div class="campus"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="scope">Gela 1 · Fluidoak</p>
-        <div class="chips">
-          <span class="rc"><svg class="gi" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg>Aplikazioa gelan</span>
-          <span class="rc"><svg class="gi" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M6 4h12v6a6 6 0 0 1-12 0z"/><path d="M12 16v4M8 21h8"/></svg>Galdetegia eta lasterketa</span>
-          <span class="rc"><svg class="gi" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Oniritzia</span>
-          <span class="rc"><svg class="gi" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Neurtu</span>
-        </div>
-      </div>
-
-      <div class="gate obs"><span class="lock"><svg class="gi" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path class="sh" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><small>Ondo baloratzen badute</small></div>
-
-      <div class="stn obs">
-        <span class="k">2</span><h3>Sailak</h3><p class="when">Gero</p>
-        <div class="campus"><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="scope">Hainbat irakasgai</p>
-        <div class="chips">
-          <span class="rc"><svg class="gi" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Oinarri komuna</span>
-          <span class="rc"><svg class="gi" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg>Beste saila</span>
-          <span class="rc"><svg class="gi" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg>Zuzeneko proba</span>
-          <span class="rc"><svg class="gi" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Informatikaria</span>
-        </div>
-      </div>
-
-      <div class="gate obs"><span class="lock"><svg class="gi" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path class="sh" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><small>Datuak onartzen badituzte</small></div>
-
-      <div class="stn obs">
-        <span class="k">3</span><h3>Ikastetxe osoa</h3><p class="when">Azkenean</p>
-        <div class="campus"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-        <p class="scope">Ziklo guztiak</p>
-        <div class="chips">
-          <span class="rc"><svg class="gi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Atari bakarra</span>
-          <span class="rc"><svg class="gi" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Irakasle-kontuak</span>
-          <span class="rc"><svg class="gi" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg>Zuzenean denetan</span>
-          <span class="rc"><svg class="gi" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Mantentze-lanak</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- 6 bis · Noraino hazi daitekeen: lau eszena animatu -->
-<section class="pad">
-  <div class="wrap">
-    <div class="center">
-      <p class="eyebrow rv">Noraino hazi daitekeen</p>
-      <h2 class="h2 rv d1">Jolasean ikasi. <span class="grad-edu">Bakarka edo gela osoarekin.</span></h2>
-    </div>
-    <div class="grow">
-
-      <div class="gw obs">
-        <div class="scene"><div class="quiz-s">
-          <span class="q">?</span>
-          <span class="s anim" style="left:75px;top:10px"><svg class="gi" viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg></span>
-          <span class="s anim" style="left:137px;top:55px;animation-delay:1.5s"><svg class="gi" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></span>
-          <span class="s anim" style="left:114px;top:128px;animation-delay:3s"><svg class="gi" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h1M14 11h1M9 15h1M14 15h1"/></svg></span>
-          <span class="s anim" style="left:36px;top:128px;animation-delay:4.5s"><svg class="gi" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span>
-          <span class="s anim" style="left:13px;top:55px;animation-delay:6s"><svg class="gi" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
-        </div></div>
-        <div class="gtx"><div><h3>Gaikako galdetegia</h3><p>Zigilu bat kategoria bakoitzeko</p></div><span class="av now">Orain posible</span></div>
-      </div>
-
-      <div class="gw obs">
-        <div class="scene">
-          <div class="race">
-            <div class="lane a"><b>A</b><div class="pipe"><span class="wtr anim"></span></div><svg class="tap gi" viewBox="0 0 24 24"><path d="M4 9h10a4 4 0 0 1 4 4v1"/><path d="M8 9V5h4v4"/><path d="M18 18v.01"/></svg></div>
-            <div class="lane b"><b>B</b><div class="pipe"><span class="wtr anim"></span><span class="drop anim"></span></div><svg class="tap gi" viewBox="0 0 24 24"><path d="M4 9h10a4 4 0 0 1 4 4v1"/><path d="M8 9V5h4v4"/><path d="M18 18v.01"/></svg></div>
+    <header class="intro center rv">
+      <p class="bti"><b>BTI</b><i class="edu">Education</i></p>
+      <h1 class="h2">Ikasi aplikazioak erabiltzen <span class="grad-edu">minutu gutxitan.</span></h1>
+    </header>
+    <div class="library">
+      <aside class="directory">
+        <h2><img src="../img/termikai-icono.svg" alt="">TermikAI</h2>
+        <details open id="directory">
+          <summary>Aukeratu tutoriala</summary>
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input id="search" type="search" aria-label="Bilatu tutorialak" placeholder="Bilatu tutorialak">
+          </label>
+          <nav aria-label="TermikAI tutorialak">
+            <a href="#guia"><span>8 urratseko gida<small>Irakurtzeko 1–2 min</small></span><i aria-hidden="true">›</i></a>
+            <a href="#antes-de-salir"><span>Irten aurretik<small>3 urrats · &lt; 1 min</small></span><i aria-hidden="true">›</i></a>
+            <a href="#modo-cliente"><span>Bezero modua<small>3 urrats · &lt; 1 min</small></span><i aria-hidden="true">›</i></a>
+            <a href="#rentabilidad"><span>Errentagarritasuna<small>3 urrats · &lt; 1 min</small></span><i aria-hidden="true">›</i></a>
+            <a href="#visita-guiada"><span>Bisita gidatua<small>2 urrats · &lt; 1 min</small></span><i aria-hidden="true">›</i></a>
+          </nav>
+          <p role="status" id="empty" hidden>Ez dago emaitzarik. Saiatu beste hitz batekin.</p>
+        </details>
+      </aside>
+      <div class="reader" id="reader" tabindex="0" role="region" aria-label="Tutoriala urratsez urrats">
+        <article id="guia">
+          <h2>8 urratseko gida</h2>
+          <section class="lesson-step">
+            <div class="instruction">
+              <p class="count">1. urratsa / 8</p>
+              <h3>Hasi adibideko bisita</h3>
+              <p>«Obra» atalean, sakatu «Siguiente» gidari jarraitzeko. Ibilbidetik irteteko, sakatu «Saltar guía».</p>
+            </div>
+            <span class="capture panel" style="--col:0;--row:0"><img src="../img/tutoriales/43-guia-8-pasos-375.png" alt="Gidaren hasiera, «Obra» atala eta «Siguiente» botoia."></span>
+          </section>
+          <section class="lesson-step">
+            <div class="instruction">
+              <p class="count">2. urratsa / 8</p>
+              <h3>Berrikusi obra</h3>
+              <p>Egiaztatu hiria eta eraikuntza urtea. Adibidean egongela, sukaldea eta bigarren logela ageri dira.</p>
+            </div>
+            <span class="capture panel" style="--col:1;--row:0"><img src="../img/tutoriales/43-guia-8-pasos-375.png" alt="Hiru gela eta bisita bat «Obra» atalean."></span>
+          </section>
+          <section class="lesson-step">
+            <div class="instruction">
+              <p class="count">3. urratsa / 8</p>
+              <h3>Neurtu egongela</h3>
+              <p>«Medir» atalean, egiaztatu egongelaren neurriak, fatxadak eta leihoak. Goian, hozteko eta berotzeko potentziak dituzu.</p>
+            </div>
+            <span class="capture panel" style="--col:2;--row:0"><img src="../img/tutoriales/43-guia-8-pasos-375.png" alt="Egongela hautatuta eta potentziak kW-etan."></span>
+          </section>
+          <section class="lesson-step">
+            <div class="instruction">
+              <p class="count">4. urratsa / 8</p>
+              <h3>Aukeratu ekipoa</h3>
+              <p>«Solución» atalean, aukeratu egongelarako ekipo bat. Begiratu zer alde dagoen proposatutako ekipoaren prezioarekin. Sakatu «Ver estimación».</p>
+            </div>
+            <span class="capture panel" style="--col:3;--row:0"><img src="../img/tutoriales/43-guia-8-pasos-375.png" alt="Eskuz aukeratutako ekipoa eta prezioen arteko aldea."></span>
+          </section>
+          <section class="lesson-step">
+            <div class="instruction">
+              <p class="count">5. urratsa / 8</p>
+              <h3>Begiratu zenbatekoa</h3>
+              <p>Begiratu hiru gelen guztizkoa. BEZa barne du eta behin-behinekoa da. Ireki «Antes de salir», gidak dioen bezala.</p>
+            </div>
+            <span class="capture panel" style="--col:0;--row:1"><img src="../img/tutoriales/43-guia-8-pasos-375.png" alt="Egongelaren zenbatespena eta hiru gelen gutxi gorabeherako prezioa."></span>
+          </section>
+          <section class="lesson-step">
+            <div class="instruction">
+              <p class="count">6. urratsa / 8</p>
+              <h3>Berrikusi oharrak</h3>
+              <p>Sakatu ohar bakoitza. Bisita honetan, sukaldeko leihoa eta bigarren logela zein solairutan dagoen egiaztatu behar dituzu.</p>
+            </div>
+            <span class="capture panel" style="--col:1;--row:1"><img src="../img/tutoriales/43-guia-8-pasos-375.png" alt="Datu garrantzitsu bat falta da eta beste bat baieztatu behar da."></span>
+          </section>
+          <section class="lesson-step">
+            <div class="instruction">
+              <p class="count">7. urratsa / 8</p>
+              <h3>Prestatu bezeroaren ikuspegia</h3>
+              <p>Aktibatu «Modo cliente» goian ezkerrean. Gidak «Enseñar al cliente» sakatzeko eskatzen dizu.</p>
+            </div>
+            <span class="capture panel" style="--col:2;--row:1"><img src="../img/tutoriales/43-guia-8-pasos-375.png" alt="Zazpigarren urratseko argibidea, bigarren logela hautatuta."></span>
+          </section>
+          <section class="lesson-step">
+            <div class="instruction">
+              <p class="count">8. urratsa / 8</p>
+              <h3>Amaitu adibidea</h3>
+              <p>Egiaztatu BEZa barne duen guztizkoa eta behin-behineko prezioaren oharra. Aukeratu «Borrar el ejemplo» edo «Empezar mi visita».</p>
+            </div>
+            <span class="capture panel" style="--col:3;--row:1"><img src="../img/tutoriales/43-guia-8-pasos-375.png" alt="Gidaren amaiera, bi aukerak eta behin-behineko prezioa."></span>
+          </section>
+        </article>
+        <article id="antes-de-salir">
+          <h2>Irten aurretik</h2>
+          <section class="lesson-step">
+            <div class="instruction">
+              <p class="count">1. urratsa / 3</p>
+              <h3>Bereizi ohar motak</h3>
+              <p>«Antes de salir» atalean, begiratu lehenik datu garrantzitsuei. Egongelaren neurriak eta fatxadak falta dira.</p>
+            </div>
+            <span class="capture"><img src="../img/tutoriales/41a-antes-de-salir-375.jpg" alt="Egongelako ohar garrantzitsuak eta baieztatu beharreko datuak."></span>
+          </section>
+          <section class="lesson-step">
+            <div class="instruction">
+              <p class="count">2. urratsa / 3</p>
+              <h3>Berrikusi falta dena</h3>
+              <p>«Toda la obra» atalean, bezeroa eta helbidea baieztatzeko daude. Ohar horiak izan arren, bisita itxi dezakezu.</p>
+            </div>
+            <span class="capture"><img src="../img/tutoriales/41a-antes-de-salir-375.jpg" alt="Bezeroa eta helbidea baieztatzeko daude."></span>
+          </section>
+          <section class="lesson-step">
+            <div class="instruction">
+              <p class="count">3. urratsa / 3</p>
+              <h3>Egiaztatu gela bakoitza</h3>
+              <p>Sakatu geratzen diren oharrak. «Toda la obra» eta «Salón» osatuta daude. Sukaldea gorriz ageri da oraindik.</p>
+            </div>
+            <span class="capture"><img src="../img/tutoriales/41d-visita-guiada-375.jpg" alt="Bisitaren zerrenda, sukaldea egiaztatu gabe."></span>
+          </section>
+        </article>
+        <article id="modo-cliente">
+          <h2>Bezero modua</h2>
+          <section class="lesson-step">
+            <div class="instruction">
+              <p class="count">1. urratsa / 3</p>
+              <h3>Egiaztatu guztizkoa</h3>
+              <p>«Estimación» atalean, bereizi egongelako partidak eta hiru gelen guztizkoa. Goiko zenbatekoa behin-behinekoa da eta BEZa barne du.</p>
+            </div>
+            <span class="capture"><img src="../img/tutoriales/41e-aprox-375.jpg" alt="Egongela hautatuta eta bisitaren guztizkoa goian."></span>
+          </section>
+          <section class="lesson-step">
+            <div class="instruction">
+              <p class="count">2. urratsa / 3</p>
+              <h3>Aktibatu «Modo cliente»</h3>
+              <p>Sakatu begiaren ikonoa. Izen ondoko puntuak modua aktibo dagoela adierazten du. Adibide honetan prezio tartea baieztatu gabe dago.</p>
+            </div>
+            <span class="capture"><img src="../img/tutoriales/41b-modo-cliente-375.jpg" alt="Bezero modua aktibo eta lehen logelaren zenbatespena."></span>
+          </section>
+          <section class="lesson-step">
+            <div class="instruction">
+              <p class="count">3. urratsa / 3</p>
+              <h3>Erakutsi proposamena</h3>
+              <p>Sakatu «Enseñar al cliente». Azpian «Hoja del cliente» eta «Informe para el cliente» ere ageri dira.</p>
+            </div>
+            <span class="capture panel" style="--col:3;--row:1"><img src="../img/tutoriales/43-guia-8-pasos-375.png" alt="Guztizkoa BEZarekin eta «Enseñar al cliente» botoia."></span>
+          </section>
+        </article>
+        <article id="rentabilidad">
+          <h2>Errentagarritasuna</h2>
+          <section class="lesson-step">
+            <div class="instruction">
+              <p class="count">1. urratsa / 3</p>
+              <h3>Berrikusi kostua</h3>
+              <p>Bilatu ekipoen, eskulanaren, materialen eta bestelako gastuen partidak. Adibideko kostua 1.457,20 € da.</p>
+            </div>
+            <span class="capture"><img src="../img/tutoriales/41c-rentabilidad-375.jpg" alt="Kostuen banaketa eta errentagarritasunaren behin-behineko kalkulua."></span>
+          </section>
+          <section class="lesson-step">
+            <div class="instruction">
+              <p class="count">2. urratsa / 3</p>
+              <h3>Alderatu marjinak</h3>
+              <p>Aurreikusitako marjina % 24,23 da, gutxieneko % 25aren azpitik. Alderatu gutxieneko prezioa eta BEZik gabeko salmenta prezioa.</p>
+            </div>
+            <span class="capture"><img src="../img/tutoriales/41c-rentabilidad-375.jpg" alt="Gutxieneko marjina eta prezioa, salmenta BEZik gabe eta aurreikusitako marjina."></span>
+          </section>
+          <section class="lesson-step">
+            <div class="instruction">
+              <p class="count">3. urratsa / 3</p>
+              <h3>Irakurri azken oharra</h3>
+              <p>19,68 € falta dira gutxienekora iristeko. Partida batzuk baieztatu gabe daudenez, kalkulua behin-behinekoa da.</p>
+            </div>
+            <span class="capture"><img src="../img/tutoriales/41c-rentabilidad-375.jpg" alt="Gutxieneko marjina lortzeko falta den zenbatekoa."></span>
+          </section>
+        </article>
+        <article id="visita-guiada">
+          <h2>Bisita gidatua</h2>
+          <section class="lesson-step">
+            <div class="instruction">
+              <p class="count">1. urratsa / 2</p>
+              <h3>Jarraitu argibideei</h3>
+              <p>Bilatu gidaren laukia. Zortzi urratseko kontagailuak adibidearen zein puntutan zauden adierazten du. Azpian, bisitaren lau faseak dituzu.</p>
+            </div>
+            <span class="capture panel" style="--col:0;--row:0"><img src="../img/tutoriales/43-guia-8-pasos-375.png" alt="Gidako zortzi urratsetatik lehena eta bisitako lau faseetatik lehena."></span>
+          </section>
+          <section class="lesson-step">
+            <div class="instruction">
+              <p class="count">2. urratsa / 2</p>
+              <h3>Jarraitu zure erritmoan</h3>
+              <p>Seigarren urratsean, baieztatu sukaldeko leihoaren neurriak eta bigarren logelaren solairua. Sakatu «Siguiente» jarraitzeko edo «Saltar guía» irteteko.</p>
+            </div>
+            <span class="capture"><img src="../img/tutoriales/41d-visita-guiada-375.jpg" alt="Seigarren urratseko laukia oharren gainean."></span>
+          </section>
+        </article>
+        <div class="controls" hidden>
+          <div class="step-meter" aria-hidden="true"><i></i></div>
+          <div class="turn">
+            <button type="button" class="pill ghost" id="prev">Aurrekoa</button>
+            <button type="button" class="pill solid" id="next">Hurrengoa</button>
           </div>
-          <span class="flag anim">A irabazle!</span>
+          <p class="keys">Erabili ← eta → geziak urratsez aldatzeko.</p>
         </div>
-        <div class="gtx"><div><h3>Taldeka lasterketa</h3><p>Asmatzeak ura bultzatzen du</p></div><span class="av now">Orain posible</span></div>
+        <p class="sr-only" aria-live="polite" aria-atomic="true" id="announcement"></p>
       </div>
-
-      <div class="gw obs">
-        <div class="scene">
-          <svg class="map" viewBox="0 0 300 120">
-            <defs><linearGradient id="gq" x1="0" x2="1"><stop offset="0" stop-color="#0071E3"/><stop offset="1" stop-color="#5E5CE6"/></linearGradient></defs>
-            <path class="path" d="M30 85 C70 85 70 35 110 35 S150 85 190 85 S230 35 270 35"/>
-            <path class="done anim" d="M30 85 C70 85 70 35 110 35 S150 85 190 85 S230 35 270 35"/>
-            <circle class="zone z1" cx="30" cy="85" r="11"/><circle class="zone z2 anim" cx="110" cy="35" r="11"/><circle class="zone z3 anim" cx="190" cy="85" r="11"/><circle class="zone z4 anim" cx="270" cy="35" r="11"/>
-            <text x="30" y="112">1. gaia</text><text x="110" y="62">2. gaia</text><text x="190" y="112">3. gaia</text><text x="270" y="62">Buruzagia</text>
-          </svg>
-        </div>
-        <div class="gtx"><div><h3>Abentura misioekin</h3><p>Eremu bakoitza, gai bat</p></div><span class="av now">Orain posible</span></div>
-      </div>
-
-      <div class="gw obs">
-        <div class="scene"><div class="lv">
-          <svg viewBox="0 0 240 140"><path class="anim" d="M41 100 Q60 70 100 68"/><path class="anim" d="M83 100 Q95 80 110 68"/><path class="anim" d="M120 100 V68"/><path class="anim" d="M157 100 Q145 80 130 68"/><path class="anim" d="M199 100 Q180 70 140 68"/></svg>
-          <div class="scr"><i class="anim"></i><i class="anim"></i><i class="anim"></i></div>
-          <span class="mob" style="left:30px"></span><span class="mob" style="left:72px"></span><span class="mob" style="left:109px"></span><span class="mob" style="left:146px"></span><span class="mob" style="left:188px"></span>
-        </div></div>
-        <div class="gtx"><div><h3>Zuzeneko lehiaketak</h3><p>Gela osoa batera</p></div><span class="av later">Zerbitzariarekin</span></div>
-      </div>
-
     </div>
   </div>
-</section>
-<!-- Eramateko: aplikazioaren eta bideoaren QRak, eta txostena PDFn -->
-<section class="pad grey" id="llevar">
-  <div class="wrap">
-    <div class="center">
-      <p class="eyebrow rv">Eramateko</p>
-      <h2 class="h2 rv d1">Eraman <span class="grad-edu">mugikorrean.</span></h2>
-      <p class="sub rv d2">Eskaneatu mugikorrarekin edo sakatu irekitzeko.</p>
-    </div>
-    <div class="doc take rv">
-      <span class="bti"><b>BTI</b><i class="edu">Education</i></span>
-      <div class="qrs">
-        <a class="qr-card" href="https://erikhvacdev.github.io/repelega-demo/" target="_blank" rel="noopener"><div class="qr" data-qr="https://erikhvacdev.github.io/repelega-demo/"></div><b>Probatu aplikazioa<small>Zure mugikorrean, orain</small></b></a>
-        <a class="qr-card" href="https://erikhvacdev.github.io/repelega-demo/video/" target="_blank" rel="noopener"><div class="qr" data-qr="https://erikhvacdev.github.io/repelega-demo/video/"></div><b>Ikusi bideoa<small>Minutu bat</small></b></a>
-      </div>
-      <a class="dl" href="../informes/bti-education.pdf" target="_blank" download><span><b>Deskargatu txostena</b><small>PDF · 6 orrialde · gaztelaniaz</small></span><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg></a>
-    </div>
-  </div>
-</section>
+  <dialog id="zoom" aria-label="Pantaila irudia handituta"><button class="pill ghost" type="button" autofocus>Itxi ×</button></dialog>
 </main>
 
 <footer>
   <span class="bti"><b>BTI</b><i class="sw">Software</i></span>
-  <p class="tag">Basque Tech Intelligence</p>
-  <p><b>Edgar Ruben Retamar</b> · 2. DPITF · CIFP Repélega LHII</p>
+  <p class="tag">Basque Thermal Intelligence</p>
+  <p><b>Edgar Ruben Retamar</b></p>
   <p><a class="mail" href="mailto:erik.repelega@gmail.com">erik.repelega@gmail.com</a></p>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="../js/main.js"></script>
+<script src="../js/tutoriales.js"></script>
 </body>
 </html>
