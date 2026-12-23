@@ -14,6 +14,7 @@
 .offer { padding: 32px 24px 24px; display: flex; flex-direction: column; }
 .offer h2 { font-size: 24px; line-height: 1.25; letter-spacing: -.035em; text-wrap: balance; }
 .amount { margin: 24px 0 12px; font-size: 48px; font-weight: 700; line-height: 1; letter-spacing: -.05em; }
+.amount.soon { font-size: 24px; line-height: 48px; letter-spacing: -.02em; }
 .amount span { font-size: 16px; letter-spacing: 0; font-weight: 500; color: var(--soft); }
 .purpose { font-weight: 600; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
 .offer ul { margin: 24px 0 32px; border-top: 1px solid var(--line); padding: 24px 0 0; list-style: none; font-size: 16px; }
